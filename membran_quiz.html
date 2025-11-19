@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interaktives Membran-Quiz</title>
+  <style>
+    body {
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg, #f2f4f8 0%, #eef2f7 100%);
+      margin: 0;
+      padding: 28px;
+      display: flex;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .quiz-container {
+      background: #ffffff;
+      width: 100%;
+      max-width: 860px;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(20,30,50,0.08);
+      border: 1px solid rgba(74,144,226,0.06);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 8px;
+      color: #102a43;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+    }
+    .meta {
+      text-align: center;
+      color: #5b6b72;
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
+    .question {
+      margin-bottom: 18px;
+      padding: 14px;
+      background: #fbfdff;
+      border-radius: 12px;
+      border-left: 5px solid #4a90e2;
+    }
+    .question p { margin: 0 0 6px 0; font-weight: 600; color: #0b2540; }
+    .answers label {
+      display: block;
+      margin: 7px 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f1f6fb;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease;
+      border: 1px solid transparent;
+      user-select: none;
+    }
+    .answers input { margin-right: 10px; }
+    .answers label:hover { transform: translateY(-2px); background: #e6efff; }
+    .answers input:checked + span { font-weight: 700; }
+    .controls {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .btn {
+      padding: 12px 16px;
+      background: #4a90e2;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(74,144,226,0.18);
+    }
+    .btn.secondary {
+      background: transparent;
+      color: #102a43;
+      border: 1px solid rgba(16,42,67,0.06);
+      box-shadow: none;
+    }
+    .result {
+      margin-top: 18px;
+      padding: 14px;
+      background: #ffffff;
+      border-radius: 12px;
+      border-left: 6px solid #43a047;
+      display: none;
+    }
+    .progress {
+      height: 10px;
+      background: #e6eef8;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+    .progress > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg,#4a90e2,#3b79c2);
+      transition: width 300ms ease;
+    }
+    .footer {
+      margin-top: 18px;
+      font-size: 13px;
+      color: #5b6b72;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    @media (max-width:600px){
+      .quiz-container { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container" role="main">
+    <h1>Quiz: Stofftransport durch Membranen</h1>
+    <div class="meta">12 Fragen · Mittlerer bis hoher Anspruch · Interaktiv</div>
+
+    <form id="quizForm" autocomplete="off" onsubmit="return false;">
+
+      <!-- Frage 1 -->
+      <div class="question" data-q="q1">
+        <p>1. Welche Aussage beschreibt den zentralen Unterschied zwischen freier Diffusion und erleichterter Diffusion?</p>
+        <div class="answers">
+          <label><input type="radio" name="q1" value="A"><span>A) Nur die freie Diffusion ist von der Größe der Teilchen abhängig.</span></label>
+          <label><input type="radio" name="q1" value="B"><span>B) Die erleichterte Diffusion benötigt ein Konzentrationsgefälle, die freie nicht.</span></label>
+          <label><input type="radio" name="q1" value="C"><span>C) Die erleichterte Diffusion wird durch Membranproteine ermöglicht.</span></label>
+          <label><input type="radio" name="q1" value="D"><span>D) Die freie Diffusion kann schneller ablaufen als die erleichterte Diffusion.</span></label>
+        </div>
+      </div>
+
+      <!-- Frage 2 -->
+      <div class="question" data-q="q2">
+        <p>2. Warum diffundieren lipophile Moleküle wie Steroidhormone leichter?</p>
+        <div class="answers">
+          <label><input type="radio" name="q2" value="A"><span>A) Weil sie kleiner sind.</span></label>
+          <label><input type="radio" name="q2" value="B"><span>B) Weil sie das Lipiddoppellayer leichter „hindurchlösen“.</span></label>
+          <label><input type="radio" name="q2" value="C"><span>C) Weil sie vom Konzentrationsgradienten unabhängig sind.</span></label>
+          <label><input type="radio" name="q2" value="D"><span>D) Weil Carrier sie bevorzugt transportieren.</span></label>
+        </div>
+      </div>
+
+      <!-- Frage 3 -->
+      <div class="question" data-q="q3">
+        <p>3. Welche Aussage über Carrier ist korrekt?</p>
+        <div class="answers">
+          <label><input type="radio" name="q3" value="A"><span>A) Sie können ohne Energie Stoffe in beide Richtungen transportieren.</span></label>
+          <label><input type="radio" name="q3" value="B"><span>B) Sie arbeiten nur aktiv.</span></label>
+          <label><input type="radio" name="q3" value="C"><span>C) Sie verändern ihre Konformation beim Transport.</span></label>
+          <label><input type="radio" name="q3" value="D"><span>D) Sie bilden Kanäle durch die Membran.</span></label>
+        </div>
+      </div>
+
+      <!-- Frage 4 -->
+      <div class="question" data-q="q4">
+        <p>4. Was ist charakteristisch für Symport?</p>
+        <div class="answers">
+          <label><input type="radio" name="q4" value="A"><span>A) Transport in die gleiche Richtung.</span></label>
+          <label><input type="radio" name="q4" value="B"><span>B) Transport in entgegengesetzte Richtungen.</span></label>
+          <label><input type="radio" name="q4" value="C"><span>C) Ein Teilchen aktiv, eines passiv.</span></label>
+          <label><input type="radio" name="q4" value="D"><span>D) Immer ATP-Verbrauch.</span></label>
+        </div>
+      </div>
+
+      <!-- Frage 5 -->
+      <div class="question" data-q="q5">
+        <p>5. Welches Beispiel steht für erleichterte Diffusion?</p>
+        <div class="answers">
+          <label><input type="radio" name="q5" value="A"><span>A) Diffusion von CO₂.</span></label>
+          <label><input type="radio" name="q5" value="B"><span>B) Transport durch Ionenkanäle in Nerven-/Muskelzellen.</span></label>
+          <label><input type="radio" name="q5" value="C"><span>C) Transport von Benzol.</span></label>
+          <label><input type="radio" name="q5" value="D"><span>D) Wasser durch die Lipiddoppelschicht.</span></label>
+        </div>
+      </div>
+
+      <!-- Frage 6 -->
+      <div class="question" data-q="q6">
+        <p>6. Welche Aussage über primär aktiven Transport ist korrekt?</p>
+        <div class="answers">
+          <label><input type="radio" name="q6" value="A"><span>A) Er benötigt keine Energie.</span></label>
+          <label><input type="radio" name="q6" value="B"><span>B) Er nutzt ATP, um Stoffe gegen ein Gefälle zu bewegen.</span></label>
+          <label><input type="radio" name="q6" value="C"><span>C) Er ist langsamer als erleichterte Diffusion.</span></label>
+          <label><input type="radio" name="q6" value="D"><span>D) Er arbeitet nur als Symport.</span></label>
+        </div>
+      </div>
+
+      <!-- Frage 7 -->
+      <div class="question" data-q="q7">
+        <p>7. Beim sekundär aktiven Transport…</p>
+        <div class="answers">
+          <label><input type="radio" name="q7" value="A"><span>A) wird ATP direkt gespalten.</span></label>
+          <label><input type="radio" name="q7" value="B"><span>B) wird ein Konzentrationsgefälle als Energie genutzt.</span></label>
+          <label><input type="radio" name="q7" value="C"><span>C) erfolgt der Transport wie beim primär aktiven Transport.</span></label>
+          <label><input type="radio" name="q7" value="D"><span>D) wird immer nur ein Substrat transportiert.</span></label>
+        </div>
+      </div>
+
+      <!-- Frage 8 -->
+      <div class="question" data-q="q8">
+        <p>8. Warum ist freie Diffusion für die Zelle wichtig?</p>
+        <div class="answers">
+          <label><input type="radio" name="q8" value="A"><span>A) Sie ist der einzige Weg für große Moleküle.</span></label>
+          <label><input type="radio" name="q8" value="B"><span>B) Sie ermöglicht Austausch von Wasser und Ionen.</span></label>
+          <label><input type="radio" name="q8" value="C"><span>C) Sie ersetzt spezifischen Transport.</span></label>
+          <label><input type="radio" name="q8" value="D"><span>D) Sie ist unabhängig vom Konzentrationsgradienten.</span></label>
+        </div>
+      </div>
+
+      <!-- Frage 9 -->
+      <div class="question" data-q="q9">
+        <p>9. Was begrenzt die Geschwindigkeit erleichterter Diffusion?</p>
+        <div class="answers">
+          <label><input type="radio" name="q9" value="A"><span>A) Membrandicke.</span></label>
+          <label><input type="radio" name="q9" value="B"><span>B) Konzentration der Teilchen.</span></label>
+          <label><input type="radio" name="q9" value="C"><span>C) Maximale Transportkapazität der Proteine.</span></label>
+          <label><input type="radio" name="q9" value="D"><span>D) ATP-Verbrauch.</span></label>
+        </div>
+      </div>
+
+      <!-- Frage 10 -->
+      <div class="question" data-q="q10">
+        <p>10. Welche Aussage über Ionenpumpen ist korrekt?</p>
+        <div class="answers">
+          <label><input type="radio" name="q10" value="A"><span>A) Sie gehören nur zum sekundären Transport.</span></label>
+          <label><input type="radio" name="q10" value="B"><span>B) Sie transportieren entlang des Gradienten.</span></label>
+          <label><input type="radio" name="q10" value="C"><span>C) Sie benötigen Energiequellen wie ATP.</span></label>
+          <label><input type="radio" name="q10" value="D"><span>D) Sie arbeiten nur als Antiport.</span></label>
+        </div>
+      </div>
+
+      <!-- Frage 11 -->
+      <div class="question" data-q="q11">
+        <p>11. Warum kann passive Diffusion nicht gegen ein Konzentrationsgefälle erfolgen?</p>
+        <div class="answers">
+          <label><input type="radio" name="q11" value="A"><span>A) Weil das Membranpotential dies verhindert.</span></label>
+          <label><input type="radio" name="q11" value="B"><span>B) Weil kein Transportprotein beteiligt ist.</span></label>
+          <label><input type="radio" name="q11" value="C"><span>C) Weil keine externe Energie zugeführt wird.</span></label>
+          <label><input type="radio" name="q11" value="D"><span>D) Weil die Lipidschicht hydrophob ist.</span></label>
+        </div>
+      </div>
+
+      <!-- Frage 12 -->
+      <div class="question" data-q="q12">
+        <p>12. Welche Aussage über aktiven Transport ist falsch?</p>
+        <div class="answers">
+          <label><input type="radio" name="q12" value="A"><span>A) Er kann Stoffe gegen ein Konzentrationsgefälle transportieren.</span></label>
+          <label><input type="radio" name="q12" value="B"><span>B) Er braucht Energie für "bergauf".</span></label>
+          <label><input type="radio" name="q12" value="C"><span>C) Er benutzt immer direkt ATP.</span></label>
+          <label><input type="radio" name="q12" value="D"><span>D) Er kann auch durch ein Ionen-Gefälle angetrieben werden.</span></label>
+        </div>
+      </div>
+
+      <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+      <div class="controls">
+        <button class="btn" id="nextBtn" type="button">Nächste Frage anzeigen</button>
+        <button class="btn secondary" id="resetBtn" type="button">Auswählen zurücksetzen</button>
+        <button class="btn" id="submitBtn" type="button">Quiz auswerten</button>
+      </div>
+    </form>
+
+    <div class="result" id="result" role="status" aria-live="polite"></div>
+
+    <div class="footer"><div>Erstellt von: Interaktives Lernquiz</div><div>Tip: Nutze die <strong>Nächste Frage</strong>-Taste für Fokusmodus</div></div>
+  </div>
+
+  <script>
+    const solutions = {
+      q1: "C",
+      q2: "B",
+      q3: "C",
+      q4: "A",
+      q5: "B",
+      q6: "B",
+      q7: "B",
+      q8: "B",
+      q9: "C",
+      q10: "C",
+      q11: "C",
+      q12: "C"
+    };
+
+    const questions = Array.from(document.querySelectorAll('.question'));
+    let currentIndex = 0;
+    const total = questions.length;
+    const bar = document.getElementById('bar');
+    const resultBox = document.getElementById('result');
+
+    function showQuestion(index){
+      questions.forEach((q,i)=> q.style.display = i===index ? 'block' : 'none');
+      bar.style.width = ((index)/total*100)+'%';
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', ()=>{
+      currentIndex = (currentIndex + 1) % total;
+      showQuestion(currentIndex);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', ()=>{
+      const current = questions[currentIndex];
+      const inputs = current.querySelectorAll('input[type=radio]');
+      inputs.forEach(i=> i.checked = false);
+    });
+
+    document.getElementById('submitBtn').addEventListener('click', checkQuiz);
+
+    // show first question only for focus-mode feel
+    showQuestion(0);
+
+    function checkQuiz(){
+      let score = 0;
+      let answered = 0;
+      for (let key in solutions){
+        const sel = document.querySelector(`input[name="${key}"]:checked`);
+        if (sel) answered++;
+        if (sel && sel.value === solutions[key]) score++;
+      }
+
+      resultBox.style.display = 'block';
+      resultBox.innerHTML = `<strong>Du hast ${score} von ${total} Fragen richtig beantwortet.</strong>`;
+
+      // detailed feedback below
+      const feedback = document.createElement('div');
+      feedback.style.marginTop = '10px';
+      feedback.innerHTML = generateFeedback();
+      resultBox.appendChild(feedback);
+
+      // fill progress fully
+      bar.style.width = '100%';
+    }
+
+    function generateFeedback(){
+      let html = '<ol>';
+      for (let i=0;i<questions.length;i++){
+        const q = questions[i];
+        const key = q.getAttribute('data-q');
+        const selected = (q.querySelector('input[type=radio]:checked') || {}).value || '—';
+        const correct = solutions[key];
+        const ok = selected === correct ? '✓' : '✗';
+        html += `<li style="margin-bottom:6px;"><strong>Frage ${i+1}:</strong> Deine Antwort: ${selected} ${ok} — Richtige Antwort: ${correct}</li>`;
+      }
+      html += '</ol>';
+      return html;
+    }
+
+    // keyboard accessibility: press n for next
+    document.addEventListener('keydown', (e)=>{
+      if (e.key === 'n' || e.key === 'N') {
+        currentIndex = (currentIndex + 1) % total;
+        showQuestion(currentIndex);
+      }
+    });
+  </script>
+</body>
+</html>
